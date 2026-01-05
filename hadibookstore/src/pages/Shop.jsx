@@ -12,9 +12,12 @@ export default function Shop() {
 const [books, setBooks] = useState([]);
 const [loading, setLoading] = useState(true);
 
+const API_URL = import.meta.env.VITE_API_URL;
+
+
   // Cart context
   useEffect(() => {
-    fetch("http://localhost:5000/api/books")
+    fetch(`${API_URL}/books`)
       .then((res) => res.json())
       .then((data) => {
         setBooks(data);
